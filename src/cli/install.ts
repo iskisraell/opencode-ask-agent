@@ -11,6 +11,10 @@ interface InstallOptions {
   force?: boolean;
 }
 
+interface UninstallOptions {
+  yes?: boolean;
+}
+
 interface McpConfig {
   type: "remote" | "local";
   url?: string;
@@ -299,7 +303,7 @@ ${exaKeyInstructions}`,
   );
 }
 
-export async function uninstall() {
+export async function uninstall(options: UninstallOptions = {}) {
   console.log();
   p.intro(pc.bgRed(pc.black(" OpenCode Ask Agent Uninstaller ")));
 
@@ -347,14 +351,16 @@ ${pc.cyan("-")} Plugin reference from opencode.json`,
     "Uninstall Details",
   );
 
-  const proceed = await p.confirm({
-    message: "Are you sure you want to uninstall the Ask Agent plugin?",
-    initialValue: false,
-  });
+  if (!options.yes) {
+    const confirmResult = await p.confirm({
+      message: "Are you sure you want to uninstall the Ask Agent plugin?",
+      initialValue: false,
+    });
 
-  if (p.isCancel(proceed) || !proceed) {
-    p.cancel("Uninstallation cancelled");
-    process.exit(0);
+    if (p.isCancel(confirmResult) || !confirmResult) {
+      p.cancel("Uninstallation cancelled");
+      process.exit(0);
+    }
   }
 
   s.start("Uninstalling Ask agent and MCP servers...");

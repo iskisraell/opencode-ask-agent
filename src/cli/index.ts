@@ -19,11 +19,12 @@ Options:
   --version, -v    Show version number
   --force          Overwrite existing configuration
   --uninstall, -u  Uninstall the Ask Agent plugin
+  --yes, -y        Skip confirmation prompts (for uninstall)
 
 Examples:
   npx opencode-ask-agent          Interactive installation
   npx opencode-ask-agent --force  Force reinstall
-  npx opencode-ask-agent --uninstall  Uninstall the plugin
+  npx opencode-ask-agent --uninstall --yes  Uninstall without confirmation
 `);
     process.exit(0);
   }
@@ -36,10 +37,11 @@ Examples:
 
   const force = args.includes("--force");
   const isUninstall = args.includes("--uninstall") || args.includes("-u");
+  const skipConfirm = args.includes("--yes") || args.includes("-y");
 
   if (isUninstall) {
     try {
-      await uninstall();
+      await uninstall({ yes: skipConfirm });
     } catch (error) {
       console.error("Uninstallation failed:", error);
       process.exit(1);
