@@ -2,7 +2,7 @@
  * OpenCode Ask Agent CLI
  * Interactive installer for the Ask Agent plugin
  */
-import { install } from "./install";
+import { install, uninstall } from "./install";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -15,13 +15,15 @@ Usage:
   npx opencode-ask-agent [options]
 
 Options:
-  --help, -h     Show this help message
-  --version, -v  Show version number
-  --force        Overwrite existing configuration
+  --help, -h       Show this help message
+  --version, -v    Show version number
+  --force          Overwrite existing configuration
+  --uninstall, -u  Uninstall the Ask Agent plugin
 
 Examples:
   npx opencode-ask-agent          Interactive installation
   npx opencode-ask-agent --force  Force reinstall
+  npx opencode-ask-agent --uninstall  Uninstall the plugin
 `);
     process.exit(0);
   }
@@ -33,6 +35,17 @@ Examples:
   }
 
   const force = args.includes("--force");
+  const isUninstall = args.includes("--uninstall") || args.includes("-u");
+
+  if (isUninstall) {
+    try {
+      await uninstall();
+    } catch (error) {
+      console.error("Uninstallation failed:", error);
+      process.exit(1);
+    }
+    return;
+  }
 
   try {
     await install({ force });

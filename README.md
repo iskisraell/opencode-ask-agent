@@ -22,6 +22,18 @@ This will:
 2. Configure the included MCP servers (context7, grep-app, websearch)
 3. Optionally set up your Exa API key for enhanced web search
 
+## Uninstall
+
+```bash
+npx opencode-ask-agent --uninstall
+```
+
+This will:
+
+1. Remove the Ask agent configuration from `~/.config/opencode/agent/ask.md`
+2. Remove MCP server configurations from `~/.config/opencode/opencode.json`
+3. Create a backup of your configuration at `~/.config/opencode/opencode.json.backup`
+
 ## Manual Install
 
 Add to your `~/.config/opencode/opencode.json`:

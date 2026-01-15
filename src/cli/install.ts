@@ -298,3 +298,109 @@ ${exaKeyInstructions}`,
     `${pc.green("Done!")} Restart OpenCode and press ${pc.cyan("Tab")} to switch to the Ask agent.`,
   );
 }
+
+export async function uninstall() {
+  console.log();
+  p.intro(pc.bgRed(pc.black(" OpenCode Ask Agent Uninstaller ")));
+
+  const s = p.spinner();
+  s.start("Checking OpenCode configuration...");
+
+  let config: OpenCodeConfig = {};
+  let configExists = false;
+
+  try {
+    if (fs.existsSync(CONFIG_FILE)) {
+      const content = fs.readFileSync(CONFIG_FILE, "utf-8");
+      config = JSON.parse(content);
+      configExists = true;
+      s.stop(pc.green("OpenCode configuration found"));
+    } else {
+      s.stop(pc.yellow("OpenCode configuration not found"));
+      p.note("No opencode.json found. Nothing to uninstall.", "Not Installed");
+      p.outro(pc.green("Done!"));
+      return;
+    }
+  } catch (error) {
+    s.stop(pc.red("Failed to read configuration"));
+    throw error;
+  }
+
+  const agentExists = fs.existsSync(AGENT_FILE);
+  const mcpsExist =
+    config.mcp?.context7 || config.mcp?.["grep-app"] || config.mcp?.websearch;
+
+  if (!agentExists && !mcpsExist) {
+    p.note(
+      "Ask agent and MCPs are not installed. Nothing to do.",
+      "Not Installed",
+    );
+    p.outro(pc.green("Done!"));
+    return;
+  }
+
+  p.note(
+    `This will remove:
+${pc.cyan("-")} Agent: ${AGENT_FILE}
+${pc.cyan("-")} MCP Servers: context7, grep-app, websearch
+${pc.cyan("-")} Plugin reference from opencode.json`,
+    "Uninstall Details",
+  );
+
+  const proceed = await p.confirm({
+    message: "Are you sure you want to uninstall the Ask Agent plugin?",
+    initialValue: false,
+  });
+
+  if (p.isCancel(proceed) || !proceed) {
+    p.cancel("Uninstallation cancelled");
+    process.exit(0);
+  }
+
+  s.start("Uninstalling Ask agent and MCP servers...");
+
+  try {
+    if (configExists) {
+      const backupPath = CONFIG_FILE + ".backup";
+      fs.copyFileSync(CONFIG_FILE, backupPath);
+    }
+
+    if (agentExists) {
+      fs.unlinkSync(AGENT_FILE);
+    }
+
+    const mcpServersToRemove = ["context7", "grep-app", "websearch"];
+    let removedMcps = 0;
+
+    if (config.mcp) {
+      for (const server of mcpServersToRemove) {
+        if (config.mcp[server]) {
+          delete config.mcp[server];
+          removedMcps++;
+        }
+      }
+
+      if (Object.keys(config.mcp).length === 0) {
+        delete config.mcp;
+      }
+    }
+
+    fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2) + "\n");
+
+    s.stop(pc.green("Uninstallation complete"));
+  } catch (error) {
+    s.stop(pc.red("Failed to uninstall"));
+    throw error;
+  }
+
+  p.note(
+    `${pc.green("-")} Agent file removed: ${AGENT_FILE}
+${pc.green("-")} MCP configurations removed from ${CONFIG_FILE}
+${pc.yellow("!")} Backup created: ${CONFIG_FILE}.backup}`,
+    "Uninstall Complete",
+  );
+
+  p.outro(
+    `${pc.green("Done!")} Restart OpenCode to complete the uninstallation.`,
+  );
+}
