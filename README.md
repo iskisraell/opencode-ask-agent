@@ -1,6 +1,52 @@
-# opencode-ask-agent
+# opencode-ask-agent (v0.1.1-beta)
 
 A read-only **Ask** agent for [OpenCode](https://opencode.ai) with integrated web research capabilities. Perfect for codebase exploration, Q&A, and brainstorming.
+
+## Installation
+
+### NPX (Quick Start)
+
+```bash
+npx opencode-ask-agent
+```
+
+### Bun
+
+```bash
+bunx opencode-ask-agent
+```
+
+### PNPM
+
+```bash
+pnpx opencode-ask-agent
+```
+
+### Yarn
+
+```bash
+yarn dlx opencode-ask-agent
+```
+
+### Global Install (npm)
+
+```bash
+npm install -g opencode-ask-agent
+opencode-ask-agent
+```
+
+### Global Install (bun)
+
+```bash
+bun install -g opencode-ask-agent
+opencode-ask-agent
+```
+
+This will:
+
+1. Add `opencode-ask-agent` to your OpenCode plugins
+2. Configure the included MCP servers (context7, grep-app, websearch)
+3. Optionally set up your Exa API key for enhanced web search
 
 ## Features
 
@@ -10,21 +56,31 @@ A read-only **Ask** agent for [OpenCode](https://opencode.ai) with integrated we
 - **Exa WebSearch** - Real-time web search (optional API key)
 - **Brainstorming** - Ideation and solution exploration
 
-## Quick Install
-
-```bash
-npx opencode-ask-agent
-```
-
-This will:
-
-1. Add `opencode-ask-agent` to your OpenCode plugins
-2. Configure the included MCP servers (context7, grep-app, websearch)
-3. Optionally set up your Exa API key for enhanced web search
-
 ## Uninstall
 
+### NPX
+
 ```bash
+npx opencode-ask-agent --uninstall
+```
+
+### Bun
+
+```bash
+bunx opencode-ask-agent --uninstall
+```
+
+### PNPM
+
+```bash
+pnpx opencode-ask-agent --uninstall
+```
+
+### Global Install
+
+```bash
+opencode-ask-agent --uninstall
+# or
 npx opencode-ask-agent --uninstall
 ```
 
