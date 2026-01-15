@@ -1,0 +1,58 @@
+{
+  "name": "opencode-ask-agent",
+  "version": "1.0.0",
+  "description": "Read-only Ask agent for OpenCode with web research capabilities",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "opencode-ask-agent": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "opencode",
+    "agent",
+    "mcp",
+    "ai",
+    "code-analysis",
+    "research",
+    "brainstorming"
+  ],
+  "author": "Israel Toledo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/israeltoledo/opencode-ask-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/israeltoledo/opencode-ask-agent/issues"
+  },
+  "homepage": "https://github.com/israeltoledo/opencode-ask-agent#readme",
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.0.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.1.20",
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "picocolors": "^1.1.0"
+  },
+  "files": [
+    "dist",
+    "agents",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
